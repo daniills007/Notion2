@@ -1,0 +1,1096 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap');
+
+  :root {
+    --sage: #8FAF8C;
+    --sage-light: #D4E4D2;
+    --sage-pale: #EFF5EE;
+    --warm: #C4956A;
+    --warm-light: #EDD9C4;
+    --warm-pale: #FAF3EC;
+    --slate: #6B7F8E;
+    --slate-light: #C8D5DC;
+    --slate-pale: #EEF3F5;
+    --rose: #B8776E;
+    --rose-pale: #F5EAE9;
+    --amber: #C4A35A;
+    --amber-pale: #FAF4E6;
+    --ink: #2C3230;
+    --ink-soft: #4A5450;
+    --mist: #F7F8F6;
+    --border: rgba(44,50,48,0.10);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body, .os-root {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--mist);
+    color: var(--ink);
+    min-height: 100vh;
+  }
+
+  .os-root { padding: 0; }
+
+  .header {
+    background: linear-gradient(135deg, #2C3230 0%, #3D4D44 60%, #4A5C52 100%);
+    padding: 2.5rem 2rem 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .header::before {
+    content: '';
+    position: absolute;
+    width: 320px; height: 320px;
+    background: radial-gradient(circle, rgba(143,175,140,0.18) 0%, transparent 70%);
+    top: -80px; right: -60px;
+    border-radius: 50%;
+  }
+
+  .header::after {
+    content: '';
+    position: absolute;
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, rgba(196,149,106,0.12) 0%, transparent 70%);
+    bottom: -60px; left: 30%;
+    border-radius: 50%;
+  }
+
+  .header-inner { position: relative; z-index: 1; }
+
+  .header-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(143,175,140,0.2); border: 0.5px solid rgba(143,175,140,0.4);
+    border-radius: 20px; padding: 4px 12px;
+    font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
+    color: #A8CBAA; margin-bottom: 1rem; font-weight: 500;
+  }
+
+  .header h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 32px; color: #F0F4F1;
+    line-height: 1.15; margin-bottom: 0.5rem;
+    font-weight: 400;
+  }
+
+  .header h1 em { font-style: italic; color: #A8CBAA; }
+
+  .header-sub {
+    font-size: 14px; color: rgba(240,244,241,0.55);
+    font-weight: 300; max-width: 480px; line-height: 1.6;
+  }
+
+  .header-stats {
+    display: flex; gap: 2rem; margin-top: 1.75rem;
+    padding-top: 1.5rem; border-top: 0.5px solid rgba(240,244,241,0.12);
+  }
+
+  .hstat { }
+  .hstat-val { font-size: 22px; font-weight: 500; color: #F0F4F1; }
+  .hstat-label { font-size: 11px; color: rgba(240,244,241,0.45); margin-top: 2px; text-transform: uppercase; letter-spacing: 0.06em; }
+
+  .tabs {
+    display: flex; gap: 0; background: white;
+    border-bottom: 0.5px solid var(--border);
+    padding: 0 1.5rem; overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+
+  .tab {
+    padding: 0.9rem 1.1rem; font-size: 13px; font-weight: 400;
+    color: var(--ink-soft); cursor: pointer; white-space: nowrap;
+    border-bottom: 2px solid transparent; transition: all 0.2s;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .tab:hover { color: var(--ink); }
+  .tab.active { color: var(--sage); border-bottom-color: var(--sage); font-weight: 500; }
+  .tab i { font-size: 15px; }
+
+  .content { padding: 1.5rem; display: none; }
+  .content.active { display: block; }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; }
+
+  .card {
+    background: white; border-radius: 16px;
+    border: 0.5px solid var(--border); padding: 1.25rem 1.5rem;
+  }
+
+  .card-header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 1rem;
+  }
+
+  .card-title {
+    font-size: 13px; font-weight: 500; color: var(--ink-soft);
+    text-transform: uppercase; letter-spacing: 0.06em;
+  }
+
+  .section-label {
+    font-family: 'DM Serif Display', serif;
+    font-size: 18px; color: var(--ink); margin-bottom: 1rem; font-weight: 400;
+  }
+
+  .pill {
+    display: inline-flex; align-items: center; gap: 4px;
+    border-radius: 20px; padding: 3px 10px; font-size: 11px; font-weight: 500;
+  }
+  .pill-sage { background: var(--sage-pale); color: var(--sage); }
+  .pill-warm { background: var(--warm-pale); color: var(--warm); }
+  .pill-rose { background: var(--rose-pale); color: var(--rose); }
+  .pill-amber { background: var(--amber-pale); color: var(--amber); }
+  .pill-slate { background: var(--slate-pale); color: var(--slate); }
+
+  .energy-bar-wrap { margin-bottom: 1rem; }
+  .energy-bar-top { display: flex; justify-content: space-between; margin-bottom: 5px; }
+  .energy-bar-label { font-size: 13px; color: var(--ink-soft); }
+  .energy-bar-val { font-size: 13px; font-weight: 500; }
+  .energy-bar-bg {
+    height: 8px; background: #F0F0EE; border-radius: 4px; overflow: hidden;
+  }
+  .energy-bar-fill {
+    height: 100%; border-radius: 4px; transition: width 0.4s ease;
+  }
+
+  .stress-meter {
+    display: flex; align-items: center; gap: 1rem; margin-top: 1rem;
+  }
+
+  .stress-score {
+    font-family: 'DM Serif Display', serif;
+    font-size: 52px; line-height: 1; flex-shrink: 0;
+  }
+
+  .stress-desc { font-size: 13px; color: var(--ink-soft); line-height: 1.5; }
+
+  .debt-bar-container { margin: 1.25rem 0; }
+  .debt-segments { display: flex; height: 12px; border-radius: 6px; overflow: hidden; gap: 2px; }
+  .debt-seg { height: 100%; border-radius: 4px; transition: flex 0.5s ease; }
+
+  .task-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 0.75rem 0; border-bottom: 0.5px solid var(--border);
+    cursor: pointer;
+  }
+  .task-item:last-child { border-bottom: none; }
+
+  .task-check {
+    width: 18px; height: 18px; border-radius: 50%;
+    border: 1.5px solid var(--border); flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s; cursor: pointer;
+  }
+  .task-check.done { background: var(--sage); border-color: var(--sage); }
+  .task-check.done::after { content: '✓'; color: white; font-size: 10px; }
+
+  .task-text { font-size: 14px; flex: 1; transition: all 0.2s; }
+  .task-text.done { text-decoration: line-through; color: var(--ink-soft); opacity: 0.6; }
+
+  .doom-tag {
+    font-size: 10px; padding: 2px 7px; border-radius: 10px;
+    font-weight: 500; flex-shrink: 0;
+  }
+  .doom-high { background: var(--rose-pale); color: var(--rose); }
+  .doom-med { background: var(--amber-pale); color: var(--amber); }
+  .doom-low { background: var(--sage-pale); color: var(--sage); }
+
+  .weekly-col {
+    display: flex; flex-direction: column; gap: 3px;
+    align-items: center;
+  }
+  .day-label { font-size: 11px; color: var(--ink-soft); margin-bottom: 4px; }
+  .day-block {
+    width: 32px; height: 32px; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 500; cursor: pointer;
+    transition: all 0.15s;
+  }
+  .day-block:hover { transform: scale(1.1); }
+
+  .insight-card {
+    background: linear-gradient(135deg, var(--sage-pale) 0%, #EBF2EA 100%);
+    border: 0.5px solid var(--sage-light); border-radius: 16px;
+    padding: 1.25rem 1.5rem; margin-bottom: 1rem;
+  }
+
+  .insight-icon { font-size: 20px; color: var(--sage); margin-bottom: 0.5rem; }
+  .insight-title { font-size: 14px; font-weight: 500; color: var(--ink); margin-bottom: 4px; }
+  .insight-text { font-size: 13px; color: var(--ink-soft); line-height: 1.6; }
+
+  .prompt-card {
+    border-left: 3px solid var(--sage); padding: 1rem 1.25rem;
+    background: var(--mist); border-radius: 0 12px 12px 0;
+    margin-bottom: 0.75rem;
+  }
+  .prompt-q { font-size: 13px; font-style: italic; color: var(--ink); line-height: 1.6; }
+  .prompt-hint { font-size: 11px; color: var(--ink-soft); margin-top: 4px; }
+
+  textarea.journal-input {
+    width: 100%; border: 0.5px solid var(--border); border-radius: 10px;
+    padding: 0.75rem 1rem; font-family: 'DM Sans', sans-serif;
+    font-size: 13px; color: var(--ink); background: white;
+    resize: vertical; min-height: 80px; outline: none;
+    transition: border-color 0.2s;
+  }
+  textarea.journal-input:focus { border-color: var(--sage); }
+
+  input[type=range] {
+    width: 100%; accent-color: var(--sage);
+    height: 4px; cursor: pointer;
+  }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 0.6rem 1.2rem; border-radius: 8px; font-size: 13px;
+    font-family: 'DM Sans', sans-serif; cursor: pointer;
+    transition: all 0.2s; border: none;
+  }
+  .btn-sage { background: var(--sage); color: white; }
+  .btn-sage:hover { background: #7A9E77; }
+  .btn-outline { background: white; color: var(--ink); border: 0.5px solid var(--border); }
+  .btn-outline:hover { background: var(--mist); }
+  .btn-small { padding: 4px 10px; font-size: 12px; border-radius: 6px; }
+
+  .score-ring {
+    width: 90px; height: 90px; flex-shrink: 0;
+  }
+
+  .mode-chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    border: 0.5px solid var(--border); border-radius: 20px;
+    padding: 5px 12px; font-size: 12px; cursor: pointer;
+    transition: all 0.2s; background: white; color: var(--ink-soft);
+  }
+  .mode-chip:hover { border-color: var(--sage); color: var(--sage); }
+  .mode-chip.active { background: var(--sage); color: white; border-color: var(--sage); }
+  .mode-chip i { font-size: 14px; }
+
+  .ritual-item {
+    display: flex; align-items: center; gap: 12px;
+    padding: 0.9rem 1rem; border-radius: 12px; background: var(--mist);
+    margin-bottom: 0.5rem; cursor: pointer; transition: all 0.2s;
+  }
+  .ritual-item:hover { background: var(--sage-pale); }
+  .ritual-icon {
+    width: 36px; height: 36px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; flex-shrink: 0;
+  }
+  .ritual-text { flex: 1; }
+  .ritual-name { font-size: 13px; font-weight: 500; }
+  .ritual-time { font-size: 11px; color: var(--ink-soft); margin-top: 1px; }
+  .ritual-check { font-size: 18px; color: var(--sage); opacity: 0; transition: opacity 0.2s; }
+  .ritual-item.done .ritual-check { opacity: 1; }
+  .ritual-item.done { background: var(--sage-pale); }
+
+  .big-number {
+    font-family: 'DM Serif Display', serif;
+    font-size: 42px; line-height: 1; color: var(--ink);
+  }
+
+  .mini-label { font-size: 11px; color: var(--ink-soft); text-transform: uppercase; letter-spacing: 0.06em; }
+
+  .separator { border: none; border-top: 0.5px solid var(--border); margin: 1rem 0; }
+
+  .notice {
+    background: var(--warm-pale); border: 0.5px solid var(--warm-light);
+    border-radius: 12px; padding: 1rem 1.25rem;
+    display: flex; gap: 10px; align-items: flex-start;
+  }
+  .notice i { color: var(--warm); font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+  .notice-text { font-size: 13px; color: var(--ink-soft); line-height: 1.6; }
+
+  .meter-row { display: flex; align-items: center; gap: 8px; margin-bottom: 0.6rem; }
+  .meter-icon { font-size: 15px; width: 20px; text-align: center; }
+  .meter-name { font-size: 12px; color: var(--ink-soft); width: 90px; flex-shrink: 0; }
+  .meter-track { flex: 1; height: 6px; background: #EEE; border-radius: 3px; overflow: hidden; }
+  .meter-fill { height: 100%; border-radius: 3px; }
+  .meter-val { font-size: 12px; font-weight: 500; width: 28px; text-align: right; }
+
+  .reframe-box {
+    background: linear-gradient(135deg, #EFF5EE, #F5EFF8);
+    border: 0.5px solid var(--sage-light); border-radius: 16px;
+    padding: 1.5rem; text-align: center;
+  }
+  .reframe-quote {
+    font-family: 'DM Serif Display', serif;
+    font-size: 18px; font-style: italic; color: var(--ink);
+    line-height: 1.5; margin-bottom: 0.75rem;
+  }
+  .reframe-source { font-size: 12px; color: var(--ink-soft); }
+
+  @media (max-width: 640px) {
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    .header { padding: 1.75rem 1.25rem 1.5rem; }
+    .header h1 { font-size: 26px; }
+    .content { padding: 1rem; }
+  }
+</style>
+
+<div class="os-root">
+
+<div class="header">
+  <div class="header-inner">
+    <div class="header-badge">
+      <i class="ti ti-leaf" aria-hidden="true"></i>
+      The Anti-Burnout OS
+    </div>
+    <h1>Your <em>sustainable</em><br>life management system</h1>
+    <p class="header-sub">Built for high-achievers who want to perform at their best — without destroying themselves in the process.</p>
+    <div class="header-stats">
+      <div class="hstat">
+        <div class="hstat-val" id="h-energy">72%</div>
+        <div class="hstat-label">Energy today</div>
+      </div>
+      <div class="hstat">
+        <div class="hstat-val" id="h-debt">24 pts</div>
+        <div class="hstat-label">Stress debt</div>
+      </div>
+      <div class="hstat">
+        <div class="hstat-val" id="h-streak">5 days</div>
+        <div class="hstat-label">Reset streak</div>
+      </div>
+      <div class="hstat">
+        <div class="hstat-val" id="h-doom">3 left</div>
+        <div class="hstat-label">Doom tasks</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="tabs">
+  <div class="tab active" onclick="switchTab('dashboard')" data-tab="dashboard">
+    <i class="ti ti-layout-dashboard"></i> Dashboard
+  </div>
+  <div class="tab" onclick="switchTab('energy')" data-tab="energy">
+    <i class="ti ti-battery-charging"></i> Energy
+  </div>
+  <div class="tab" onclick="switchTab('stress')" data-tab="stress">
+    <i class="ti ti-wave-sine"></i> Stress Debt
+  </div>
+  <div class="tab" onclick="switchTab('doom')" data-tab="doom">
+    <i class="ti ti-skull"></i> Doom Tasks
+  </div>
+  <div class="tab" onclick="switchTab('reset')" data-tab="reset">
+    <i class="ti ti-refresh"></i> Weekly Reset
+  </div>
+  <div class="tab" onclick="switchTab('journal')" data-tab="journal">
+    <i class="ti ti-notebook"></i> Journal
+  </div>
+</div>
+
+<div class="content active" id="tab-dashboard">
+  <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:1rem;">
+    <div class="mode-chip active" onclick="setMode(this,'focus')"><i class="ti ti-focus-2"></i> Deep Focus</div>
+    <div class="mode-chip" onclick="setMode(this,'recovery')"><i class="ti ti-heart-rate-monitor"></i> Recovery</div>
+    <div class="mode-chip" onclick="setMode(this,'flow')"><i class="ti ti-wind"></i> Flow State</div>
+    <div class="mode-chip" onclick="setMode(this,'rest')"><i class="ti ti-moon"></i> Rest Day</div>
+  </div>
+
+  <div class="grid-2" style="margin-bottom:1rem;">
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">Energy Status</span>
+        <span class="pill pill-sage">Good</span>
+      </div>
+      <div id="dashboard-bars">
+        <div class="energy-bar-wrap">
+          <div class="energy-bar-top"><span class="energy-bar-label">Physical</span><span class="energy-bar-val" id="phys-label">72%</span></div>
+          <div class="energy-bar-bg"><div class="energy-bar-fill" id="phys-bar" style="width:72%;background:var(--sage)"></div></div>
+        </div>
+        <div class="energy-bar-wrap">
+          <div class="energy-bar-top"><span class="energy-bar-label">Mental</span><span class="energy-bar-val" id="ment-label">58%</span></div>
+          <div class="energy-bar-bg"><div class="energy-bar-fill" id="ment-bar" style="width:58%;background:var(--warm)"></div></div>
+        </div>
+        <div class="energy-bar-wrap">
+          <div class="energy-bar-top"><span class="energy-bar-label">Emotional</span><span class="energy-bar-val" id="emot-label">81%</span></div>
+          <div class="energy-bar-bg"><div class="energy-bar-fill" id="emot-bar" style="width:81%;background:var(--slate)"></div></div>
+        </div>
+        <div class="energy-bar-wrap">
+          <div class="energy-bar-top"><span class="energy-bar-label">Creative</span><span class="energy-bar-val" id="crea-label">45%</span></div>
+          <div class="energy-bar-bg"><div class="energy-bar-fill" id="crea-bar" style="width:45%;background:var(--amber)"></div></div>
+        </div>
+      </div>
+      <button class="btn btn-outline btn-small" style="margin-top:0.75rem; width:100%;" onclick="switchTab('energy')">
+        Update energy →
+      </button>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">Stress Debt</span>
+        <span class="pill pill-amber">Moderate</span>
+      </div>
+      <div style="display:flex; gap:1rem; align-items:center;">
+        <svg class="score-ring" viewBox="0 0 90 90">
+          <circle cx="45" cy="45" r="36" fill="none" stroke="#F0EEE8" stroke-width="8"/>
+          <circle cx="45" cy="45" r="36" fill="none" stroke="var(--amber)" stroke-width="8"
+            stroke-dasharray="226" stroke-dashoffset="170" stroke-linecap="round"
+            transform="rotate(-90 45 45)" id="debt-ring"/>
+          <text x="45" y="42" text-anchor="middle" font-family="DM Serif Display,serif" font-size="18" fill="var(--ink)" id="debt-ring-val">24</text>
+          <text x="45" y="55" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="9" fill="var(--ink-soft)">pts debt</text>
+        </svg>
+        <div>
+          <p style="font-size:13px; color:var(--ink); margin-bottom:0.4rem; line-height:1.5;">Your stress debt is <strong>accumulating faster</strong> than recovery. 2–3 recovery activities needed this week.</p>
+          <button class="btn btn-outline btn-small" onclick="switchTab('stress')">View calculator →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:1rem;">
+    <div class="card-header">
+      <span class="card-title">Today's Priorities</span>
+      <span class="pill pill-rose">3 doom tasks</span>
+    </div>
+    <div id="today-tasks">
+      <div class="task-item">
+        <div class="task-check done"></div>
+        <span class="task-text done">Morning pages (10 min)</span>
+        <span class="doom-tag doom-low">Easy win</span>
+      </div>
+      <div class="task-item">
+        <div class="task-check" onclick="toggleTask(this)"></div>
+        <span class="task-text">Quarterly review draft</span>
+        <span class="doom-tag doom-high">Doom</span>
+      </div>
+      <div class="task-item">
+        <div class="task-check" onclick="toggleTask(this)"></div>
+        <span class="task-text">Reply to 7 pending emails</span>
+        <span class="doom-tag doom-high">Doom</span>
+      </div>
+      <div class="task-item">
+        <div class="task-check" onclick="toggleTask(this)"></div>
+        <span class="task-text">Team 1:1 preparation</span>
+        <span class="doom-tag doom-med">Medium</span>
+      </div>
+      <div class="task-item">
+        <div class="task-check" onclick="toggleTask(this)"></div>
+        <span class="task-text">30 min walk (non-negotiable)</span>
+        <span class="doom-tag doom-low">Recovery</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="reframe-box">
+    <div class="reframe-quote" id="daily-quote">"Rest is not the absence of productivity — it is the source of it."</div>
+    <div class="reframe-source">Neuroscience reframe · Tap to refresh</div>
+    <button class="btn btn-outline btn-small" style="margin-top:0.75rem;" onclick="cycleQuote()">New reframe →</button>
+  </div>
+</div>
+
+<div class="content" id="tab-energy">
+  <div style="margin-bottom:1.25rem;">
+    <div class="section-label">Energy Tracking</div>
+    <p style="font-size:13px; color:var(--ink-soft); line-height:1.6; margin-bottom:1rem;">Based on ultradian rhythm research: your energy naturally cycles every 90–120 min. Log how you actually feel — not how you think you should feel.</p>
+    <div class="notice">
+      <i class="ti ti-brain" aria-hidden="true"></i>
+      <span class="notice-text">Your brain's prefrontal cortex — responsible for decision-making and creativity — degrades significantly when mental energy drops below 40%. Protect it by scheduling deep work in your high-energy windows.</span>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:1rem;">
+    <div class="card-header">
+      <span class="card-title">Log Current Energy</span>
+      <span class="pill pill-sage" id="current-time-badge">Now</span>
+    </div>
+    <div style="margin-bottom:1.25rem;">
+      <div class="energy-bar-top" style="margin-bottom:8px;">
+        <label style="font-size:13px; color:var(--ink);">Physical energy</label>
+        <span style="font-size:13px; font-weight:500;" id="phys-val">72</span>
+      </div>
+      <input type="range" min="0" max="100" value="72" step="1" oninput="updateEnergy('phys', this.value)" />
+      <div style="display:flex; justify-content:space-between; font-size:10px; color:var(--ink-soft); margin-top:2px;">
+        <span>Exhausted</span><span>Energized</span>
+      </div>
+    </div>
+    <div style="margin-bottom:1.25rem;">
+      <div class="energy-bar-top" style="margin-bottom:8px;">
+        <label style="font-size:13px; color:var(--ink);">Mental clarity</label>
+        <span style="font-size:13px; font-weight:500;" id="ment-val">58</span>
+      </div>
+      <input type="range" min="0" max="100" value="58" step="1" oninput="updateEnergy('ment', this.value)" />
+      <div style="display:flex; justify-content:space-between; font-size:10px; color:var(--ink-soft); margin-top:2px;">
+        <span>Foggy</span><span>Sharp</span>
+      </div>
+    </div>
+    <div style="margin-bottom:1.25rem;">
+      <div class="energy-bar-top" style="margin-bottom:8px;">
+        <label style="font-size:13px; color:var(--ink);">Emotional resilience</label>
+        <span style="font-size:13px; font-weight:500;" id="emot-val">81</span>
+      </div>
+      <input type="range" min="0" max="100" value="81" step="1" oninput="updateEnergy('emot', this.value)" />
+      <div style="display:flex; justify-content:space-between; font-size:10px; color:var(--ink-soft); margin-top:2px;">
+        <span>Reactive</span><span>Grounded</span>
+      </div>
+    </div>
+    <div style="margin-bottom:1rem;">
+      <div class="energy-bar-top" style="margin-bottom:8px;">
+        <label style="font-size:13px; color:var(--ink);">Creative flow</label>
+        <span style="font-size:13px; font-weight:500;" id="crea-val">45</span>
+      </div>
+      <input type="range" min="0" max="100" value="45" step="1" oninput="updateEnergy('crea', this.value)" />
+      <div style="display:flex; justify-content:space-between; font-size:10px; color:var(--ink-soft); margin-top:2px;">
+        <span>Blocked</span><span>Flowing</span>
+      </div>
+    </div>
+    <button class="btn btn-sage" onclick="saveEnergy()"><i class="ti ti-check" aria-hidden="true"></i> Save log</button>
+  </div>
+
+  <div class="card" style="margin-bottom:1rem;">
+    <div class="card-header">
+      <span class="card-title">Week at a Glance</span>
+    </div>
+    <div style="display:flex; gap:6px; justify-content:space-between;" id="week-energy-grid">
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <span class="card-title">Energy Recs for Today</span>
+    </div>
+    <div id="energy-recs">
+      <div class="insight-card">
+        <div class="insight-icon"><i class="ti ti-arrow-up-right" aria-hidden="true"></i></div>
+        <div class="insight-title">Schedule deep work before noon</div>
+        <div class="insight-text">Your mental clarity score is moderate. Cortisol peaks 30–45 min after waking — leverage this window for your most cognitively demanding tasks.</div>
+      </div>
+      <div class="insight-card" style="background: linear-gradient(135deg, var(--warm-pale), #FAF0E6); border-color: var(--warm-light);">
+        <div class="insight-icon" style="color:var(--warm);"><i class="ti ti-palette" aria-hidden="true"></i></div>
+        <div class="insight-title">Protect your creative energy</div>
+        <div class="insight-text">Creative energy at 45% — avoid meetings and reactive tasks until it recovers. Try a 15-min ambient noise session or a non-digital activity first.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="content" id="tab-stress">
+  <div style="margin-bottom:1.25rem;">
+    <div class="section-label">Stress Debt Calculator</div>
+    <p style="font-size:13px; color:var(--ink-soft); line-height:1.6; margin-bottom:1rem;">Stress debt accumulates when stressors outpace recovery. Like sleep debt, it compounds — and unlike sleep, most professionals never measure it. Until now.</p>
+  </div>
+
+  <div class="grid-2" style="margin-bottom:1rem;">
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">Stressors this week</span>
+      </div>
+      <div id="stressor-items">
+        <div class="meter-row">
+          <span class="meter-icon">💼</span>
+          <span class="meter-name">Work overload</span>
+          <div class="meter-track"><div class="meter-fill" style="width:80%; background:var(--rose);"></div></div>
+          <span class="meter-val" style="color:var(--rose);">8</span>
+        </div>
+        <div class="meter-row">
+          <span class="meter-icon">💬</span>
+          <span class="meter-name">Conflict</span>
+          <div class="meter-track"><div class="meter-fill" style="width:30%; background:var(--amber);"></div></div>
+          <span class="meter-val" style="color:var(--amber);">3</span>
+        </div>
+        <div class="meter-row">
+          <span class="meter-icon">😴</span>
+          <span class="meter-name">Poor sleep</span>
+          <div class="meter-track"><div class="meter-fill" style="width:50%; background:var(--warm);"></div></div>
+          <span class="meter-val" style="color:var(--warm);">5</span>
+        </div>
+        <div class="meter-row">
+          <span class="meter-icon">🌐</span>
+          <span class="meter-name">Decision load</span>
+          <div class="meter-track"><div class="meter-fill" style="width:60%; background:var(--rose);"></div></div>
+          <span class="meter-val" style="color:var(--rose);">6</span>
+        </div>
+        <div class="meter-row">
+          <span class="meter-icon">📱</span>
+          <span class="meter-name">Info overload</span>
+          <div class="meter-track"><div class="meter-fill" style="width:40%; background:var(--amber);"></div></div>
+          <span class="meter-val" style="color:var(--amber);">4</span>
+        </div>
+      </div>
+      <div style="margin-top:1rem; padding-top:0.75rem; border-top:0.5px solid var(--border); display:flex; justify-content:space-between; align-items:center;">
+        <span style="font-size:12px; color:var(--ink-soft);">Total stressors</span>
+        <span style="font-size:18px; font-weight:500; color:var(--rose);">26 pts</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">Recovery this week</span>
+      </div>
+      <div id="recovery-items">
+        <div class="meter-row">
+          <span class="meter-icon">🏃</span>
+          <span class="meter-name">Exercise</span>
+          <div class="meter-track"><div class="meter-fill" style="width:60%; background:var(--sage);"></div></div>
+          <span class="meter-val" style="color:var(--sage);">-6</span>
+        </div>
+        <div class="meter-row">
+          <span class="meter-icon">🧘</span>
+          <span class="meter-name">Mindfulness</span>
+          <div class="meter-track"><div class="meter-fill" style="width:20%; background:var(--sage);"></div></div>
+          <span class="meter-val" style="color:var(--sage);">-2</span>
+        </div>
+        <div class="meter-row">
+          <span class="meter-icon">🌿</span>
+          <span class="meter-name">Nature time</span>
+          <div class="meter-track"><div class="meter-fill" style="width:30%; background:var(--sage);"></div></div>
+          <span class="meter-val" style="color:var(--sage);">-3</span>
+        </div>
+        <div class="meter-row">
+          <span class="meter-icon">😂</span>
+          <span class="meter-name">Social joy</span>
+          <div class="meter-track"><div class="meter-fill" style="width:20%; background:var(--sage);"></div></div>
+          <span class="meter-val" style="color:var(--sage);">-2</span>
+        </div>
+        <div class="meter-row">
+          <span class="meter-icon">📖</span>
+          <span class="meter-name">Deep leisure</span>
+          <div class="meter-track"><div class="meter-fill" style="width:10%; background:var(--sage);"></div></div>
+          <span class="meter-val" style="color:var(--sage);">-1</span>
+        </div>
+      </div>
+      <div style="margin-top:1rem; padding-top:0.75rem; border-top:0.5px solid var(--border); display:flex; justify-content:space-between; align-items:center;">
+        <span style="font-size:12px; color:var(--ink-soft);">Total recovery</span>
+        <span style="font-size:18px; font-weight:500; color:var(--sage);">-14 pts</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:1rem;">
+    <div class="card-header">
+      <span class="card-title">Stress debt balance</span>
+      <span class="pill pill-amber" id="debt-status-pill">Moderate · 24 pts</span>
+    </div>
+    <div class="debt-segments" style="margin-bottom:0.75rem;">
+      <div class="debt-seg" style="flex:2; background:var(--sage-light);"></div>
+      <div class="debt-seg" style="flex:3; background:var(--amber);"></div>
+      <div class="debt-seg" style="flex:1; background:#EEE; border-radius:0 4px 4px 0;"></div>
+    </div>
+    <div style="display:flex; justify-content:space-between; font-size:11px; color:var(--ink-soft); margin-bottom:1.25rem;">
+      <span>Recovered</span><span>In debt →</span>
+    </div>
+    <div style="display:flex; gap:1.5rem;">
+      <div>
+        <div class="mini-label">Stressors</div>
+        <div class="big-number" style="color:var(--rose); font-size:28px;">26</div>
+      </div>
+      <div style="display:flex; align-items:center; color:var(--ink-soft); font-size:20px;">−</div>
+      <div>
+        <div class="mini-label">Recovery</div>
+        <div class="big-number" style="color:var(--sage); font-size:28px;">14</div>
+      </div>
+      <div style="display:flex; align-items:center; color:var(--ink-soft); font-size:20px;">=</div>
+      <div>
+        <div class="mini-label">Net debt</div>
+        <div class="big-number" style="color:var(--amber); font-size:28px;">24</div>
+      </div>
+    </div>
+    <hr class="separator">
+    <div class="notice">
+      <i class="ti ti-bulb" aria-hidden="true"></i>
+      <span class="notice-text">At 24 pts, you're approaching the zone where cognitive performance and emotional regulation start to degrade. Aim to add 2 recovery activities and reduce decision load this week.</span>
+    </div>
+  </div>
+</div>
+
+<div class="content" id="tab-doom">
+  <div style="margin-bottom:1.25rem;">
+    <div class="section-label">Doom Task Eliminator</div>
+    <p style="font-size:13px; color:var(--ink-soft); line-height:1.6; margin-bottom:1rem;">Doom tasks are tasks you avoid so persistently they begin to haunt you — consuming mental bandwidth even when you're not doing them. This system helps you eliminate them one by one.</p>
+  </div>
+
+  <div class="notice" style="margin-bottom:1rem;">
+    <i class="ti ti-brain" aria-hidden="true"></i>
+    <span class="notice-text">Unfinished tasks trigger the Zeigarnik effect — your brain allocates attention to incomplete items, consuming background RAM. Every doom task you eliminate frees cognitive resources immediately.</span>
+  </div>
+
+  <div class="card" style="margin-bottom:1rem;">
+    <div class="card-header">
+      <span class="card-title">Active doom tasks</span>
+      <span class="pill pill-rose" id="doom-count-pill">3 haunting you</span>
+    </div>
+    <div id="doom-list">
+      <div class="task-item" id="doom-1">
+        <div class="task-check" onclick="eliminateDoom('doom-1', this)"></div>
+        <div style="flex:1;">
+          <div class="task-text">Quarterly review draft</div>
+          <div style="font-size:11px; color:var(--ink-soft); margin-top:2px;">Avoiding since: 12 days · Root fear: judgment</div>
+        </div>
+        <div style="text-align:right;">
+          <div class="doom-tag doom-high">High doom</div>
+          <div style="font-size:10px; color:var(--ink-soft); margin-top:3px;">~45 min</div>
+        </div>
+      </div>
+      <div class="task-item" id="doom-2">
+        <div class="task-check" onclick="eliminateDoom('doom-2', this)"></div>
+        <div style="flex:1;">
+          <div class="task-text">Reply to 7 pending emails</div>
+          <div style="font-size:11px; color:var(--ink-soft); margin-top:2px;">Avoiding since: 5 days · Root fear: confrontation</div>
+        </div>
+        <div style="text-align:right;">
+          <div class="doom-tag doom-high">High doom</div>
+          <div style="font-size:10px; color:var(--ink-soft); margin-top:3px;">~30 min</div>
+        </div>
+      </div>
+      <div class="task-item" id="doom-3">
+        <div class="task-check" onclick="eliminateDoom('doom-3', this)"></div>
+        <div style="flex:1;">
+          <div class="task-text">Schedule dentist appointment</div>
+          <div style="font-size:11px; color:var(--ink-soft); margin-top:2px;">Avoiding since: 3 weeks · Root fear: discomfort</div>
+        </div>
+        <div style="text-align:right;">
+          <div class="doom-tag doom-med">Medium doom</div>
+          <div style="font-size:10px; color:var(--ink-soft); margin-top:3px;">~5 min</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:1rem;">
+    <div class="card-header">
+      <span class="card-title">Doom task anatomy</span>
+    </div>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:1rem;">Pick a doom task and answer these to dissolve the resistance:</p>
+    <div class="prompt-card">
+      <div class="prompt-q">"What's the absolute worst that could happen if I do this task right now?"</div>
+      <div class="prompt-hint">Usually far less catastrophic than your brain predicts.</div>
+    </div>
+    <div class="prompt-card">
+      <div class="prompt-q">"What tiny version of this task takes less than 2 minutes?"</div>
+      <div class="prompt-hint">Action → motivation (not the other way around).</div>
+    </div>
+    <div class="prompt-card">
+      <div class="prompt-q">"What emotion am I actually avoiding here?"</div>
+      <div class="prompt-hint">Avoidance is always about a feeling, never about the task.</div>
+    </div>
+    <div class="prompt-card">
+      <div class="prompt-q">"What would my future self thank me for doing today?"</div>
+      <div class="prompt-hint">Time travel your decision.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <span class="card-title">Add a doom task</span>
+    </div>
+    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+      <input type="text" id="new-doom-input" placeholder="Name your doom task..." 
+        style="flex:1; padding:0.6rem 0.9rem; border:0.5px solid var(--border); border-radius:8px; font-family:'DM Sans',sans-serif; font-size:13px; outline:none; min-width:160px;" />
+      <button class="btn btn-sage" onclick="addDoomTask()"><i class="ti ti-plus" aria-hidden="true"></i> Add</button>
+    </div>
+  </div>
+</div>
+
+<div class="content" id="tab-reset">
+  <div style="margin-bottom:1.25rem;">
+    <div class="section-label">Weekly Reset Ritual</div>
+    <p style="font-size:13px; color:var(--ink-soft); line-height:1.6;">The weekly reset is the most high-leverage 30 minutes of your week. Consistent resets reduce decision fatigue by up to 40% and lower background anxiety. Complete each step in order.</p>
+  </div>
+
+  <div style="display:flex; gap:8px; align-items:center; margin-bottom:1.25rem;">
+    <div style="font-size:13px; color:var(--ink-soft);">Progress</div>
+    <div style="flex:1; height:6px; background:#EEE; border-radius:3px; overflow:hidden;">
+      <div style="height:100%; background:var(--sage); border-radius:3px; transition:width 0.4s;" id="reset-progress-bar" data-steps="0"></div>
+    </div>
+    <div style="font-size:13px; font-weight:500; min-width:40px; text-align:right;" id="reset-progress-text">0/7</div>
+  </div>
+
+  <div class="card" style="margin-bottom:1rem;">
+    <div class="card-header">
+      <span class="card-title">Close the week</span>
+    </div>
+    <div id="reset-phase-1">
+      <div class="ritual-item" id="r1" onclick="toggleRitual('r1')">
+        <div class="ritual-icon" style="background:var(--sage-pale);">📥</div>
+        <div class="ritual-text">
+          <div class="ritual-name">Clear all inboxes to zero</div>
+          <div class="ritual-time">Email · Slack · Messages · 10 min</div>
+        </div>
+        <i class="ti ti-circle-check ritual-check" aria-hidden="true"></i>
+      </div>
+      <div class="ritual-item" id="r2" onclick="toggleRitual('r2')">
+        <div class="ritual-icon" style="background:var(--warm-pale);">📋</div>
+        <div class="ritual-text">
+          <div class="ritual-name">Review open loops & capture</div>
+          <div class="ritual-time">Anything unfinished or worrying — 5 min</div>
+        </div>
+        <i class="ti ti-circle-check ritual-check" aria-hidden="true"></i>
+      </div>
+      <div class="ritual-item" id="r3" onclick="toggleRitual('r3')">
+        <div class="ritual-icon" style="background:var(--slate-pale);">🏆</div>
+        <div class="ritual-text">
+          <div class="ritual-name">Celebrate 3 wins from this week</div>
+          <div class="ritual-time">Write them down. Brains need evidence — 3 min</div>
+        </div>
+        <i class="ti ti-circle-check ritual-check" aria-hidden="true"></i>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:1rem;">
+    <div class="card-header">
+      <span class="card-title">Assess & recalibrate</span>
+    </div>
+    <div>
+      <div class="ritual-item" id="r4" onclick="toggleRitual('r4')">
+        <div class="ritual-icon" style="background:var(--amber-pale);">⚡</div>
+        <div class="ritual-text">
+          <div class="ritual-name">Update stress debt score</div>
+          <div class="ritual-time">Log stressors + recovery for the week — 3 min</div>
+        </div>
+        <i class="ti ti-circle-check ritual-check" aria-hidden="true"></i>
+      </div>
+      <div class="ritual-item" id="r5" onclick="toggleRitual('r5')">
+        <div class="ritual-icon" style="background:var(--rose-pale);">💀</div>
+        <div class="ritual-text">
+          <div class="ritual-name">Audit doom tasks</div>
+          <div class="ritual-time">Add new ones, celebrate eliminations — 3 min</div>
+        </div>
+        <i class="ti ti-circle-check ritual-check" aria-hidden="true"></i>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:1rem;">
+    <div class="card-header">
+      <span class="card-title">Plan the week ahead</span>
+    </div>
+    <div>
+      <div class="ritual-item" id="r6" onclick="toggleRitual('r6')">
+        <div class="ritual-icon" style="background:var(--sage-pale);">🎯</div>
+        <div class="ritual-text">
+          <div class="ritual-name">Set 1 clear priority for next week</div>
+          <div class="ritual-time">Just ONE. Multi-priority is no priority — 2 min</div>
+        </div>
+        <i class="ti ti-circle-check ritual-check" aria-hidden="true"></i>
+      </div>
+      <div class="ritual-item" id="r7" onclick="toggleRitual('r7')">
+        <div class="ritual-icon" style="background:var(--warm-pale);">🛡️</div>
+        <div class="ritual-text">
+          <div class="ritual-name">Schedule recovery blocks first</div>
+          <div class="ritual-time">Non-negotiable — schedule rest before work — 5 min</div>
+        </div>
+        <i class="ti ti-circle-check ritual-check" aria-hidden="true"></i>
+      </div>
+    </div>
+  </div>
+
+  <div id="reset-complete-msg" style="display:none;" class="insight-card">
+    <div class="insight-icon"><i class="ti ti-confetti" aria-hidden="true"></i></div>
+    <div class="insight-title">Weekly reset complete!</div>
+    <div class="insight-text">You've closed the loop. Your nervous system can now release the week. You're starting fresh — not just in theory, but neurologically.</div>
+  </div>
+</div>
+
+<div class="content" id="tab-journal">
+  <div style="margin-bottom:1.25rem;">
+    <div class="section-label">Guided Journal</div>
+    <p style="font-size:13px; color:var(--ink-soft); line-height:1.6;">Research shows that 15–20 minutes of expressive writing reduces cortisol levels and increases immune function. These prompts are designed to process, not ruminate.</p>
+  </div>
+
+  <div class="card" style="margin-bottom:1rem;">
+    <div class="card-header">
+      <span class="card-title">Today's prompts</span>
+      <div style="display:flex; gap:6px;">
+        <span class="pill pill-sage">Morning</span>
+      </div>
+    </div>
+
+    <div class="prompt-card">
+      <div class="prompt-q">"What is one thing that felt heavy this week that I need to actually process — not just push through?"</div>
+    </div>
+    <textarea class="journal-input" placeholder="Write freely here — no grammar, no audience..."></textarea>
+
+    <div class="prompt-card" style="margin-top:0.75rem;">
+      <div class="prompt-q">"Where am I being too hard on myself? What would a compassionate friend say to me right now?"</div>
+    </div>
+    <textarea class="journal-input" placeholder="Write freely here..."></textarea>
+
+    <div class="prompt-card" style="margin-top:0.75rem;">
+      <div class="prompt-q">"What is the one thing that, if I stopped doing it, would dramatically reduce my stress?"</div>
+    </div>
+    <textarea class="journal-input" placeholder="Write freely here..."></textarea>
+  </div>
+
+  <div class="card" style="margin-bottom:1rem;">
+    <div class="card-header">
+      <span class="card-title">Prompt library</span>
+    </div>
+    <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:1rem;">
+      <div class="mode-chip active" onclick="setJournalMode(this,'morning')">Morning</div>
+      <div class="mode-chip" onclick="setJournalMode(this,'evening')">Evening</div>
+      <div class="mode-chip" onclick="setJournalMode(this,'overwhelm')">Overwhelm SOS</div>
+      <div class="mode-chip" onclick="setJournalMode(this,'decision')">Decision</div>
+    </div>
+    <div id="prompt-library">
+      <div class="prompt-card">
+        <div class="prompt-q">"What am I most grateful for today, specifically — not generically?"</div>
+        <div class="prompt-hint">Specificity activates neural reward circuits more than vague gratitude.</div>
+      </div>
+      <div class="prompt-card">
+        <div class="prompt-q">"What would it feel like to have an easy day today? What would I stop doing?"</div>
+        <div class="prompt-hint">Identify the friction. Remove it before noon.</div>
+      </div>
+      <div class="prompt-card">
+        <div class="prompt-q">"What does my body need today that I've been ignoring?"</div>
+        <div class="prompt-hint">Somatic intelligence is often smarter than analytical mind.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<script>
+function switchTab(name) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.content').forEach(c => c.classList.remove('active'));
+  document.querySelector('[data-tab="'+name+'"]').classList.add('active');
+  document.getElementById('tab-'+name).classList.add('active');
+}
+
+function setMode(el, mode) {
+  document.querySelectorAll('.mode-chip').forEach(c => {
+    if(c.closest('#tab-dashboard') || !c.closest('.card')) c.classList.remove('active');
+  });
+  el.classList.add('active');
+}
+
+function toggleTask(el) {
+  el.classList.toggle('done');
+  var text = el.nextElementSibling;
+  text.classList.toggle('done');
+}
+
+var doomCount = 3;
+function eliminateDoom(id, checkEl) {
+  checkEl.classList.add('done');
+  var row = document.getElementById(id);
+  setTimeout(function() {
+    row.style.opacity = '0';
+    row.style.transition = 'opacity 0.4s';
+    setTimeout(function() { row.style.display='none'; }, 400);
+    doomCount = Math.max(0, doomCount-1);
+    document.getElementById('doom-count-pill').textContent = doomCount + ' haunting you';
+    document.getElementById('h-doom').textContent = doomCount + ' left';
+  }, 300);
+}
+
+var doomExtra = 0;
+function addDoomTask() {
+  var input = document.getElementById('new-doom-input');
+  var val = input.value.trim();
+  if (!val) return;
+  doomExtra++;
+  doomCount++;
+  var id = 'doom-extra-' + doomExtra;
+  var div = document.createElement('div');
+  div.className = 'task-item'; div.id = id;
+  div.innerHTML = '<div class="task-check" onclick="eliminateDoom(\''+id+'\', this)"></div><div style="flex:1;"><div class="task-text">'+val+'</div><div style="font-size:11px;color:var(--ink-soft);margin-top:2px;">Avoiding since: just added · Root fear: unknown</div></div><div style="text-align:right;"><div class="doom-tag doom-high">New doom</div><div style="font-size:10px;color:var(--ink-soft);margin-top:3px;">? min</div></div>';
+  document.getElementById('doom-list').appendChild(div);
+  document.getElementById('doom-count-pill').textContent = doomCount + ' haunting you';
+  document.getElementById('h-doom').textContent = doomCount + ' left';
+  input.value = '';
+}
+
+var energyVals = {phys:72, ment:58, emot:81, crea:45};
+function updateEnergy(type, val) {
+  energyVals[type] = parseInt(val);
+  document.getElementById(type+'-val').textContent = val;
+  document.getElementById(type+'-bar').style.width = val+'%';
+  document.getElementById(type+'-label').textContent = val+'%';
+  var avg = Math.round((energyVals.phys+energyVals.ment+energyVals.emot+energyVals.crea)/4);
+  document.getElementById('h-energy').textContent = avg+'%';
+}
+
+function saveEnergy() {
+  var avg = Math.round((energyVals.phys+energyVals.ment+energyVals.emot+energyVals.crea)/4);
+  document.getElementById('h-energy').textContent = avg+'%';
+  var btn = event.target;
+  btn.textContent = '✓ Saved!';
+  setTimeout(function(){ btn.innerHTML = '<i class="ti ti-check"></i> Save log'; }, 1500);
+}
+
+var resetSteps = 0;
+function toggleRitual(id) {
+  var el = document.getElementById(id);
+  var wasDone = el.classList.contains('done');
+  el.classList.toggle('done');
+  resetSteps = wasDone ? resetSteps-1 : resetSteps+1;
+  resetSteps = Math.max(0, Math.min(7, resetSteps));
+  var pct = Math.round(resetSteps/7*100);
+  document.getElementById('reset-progress-bar').style.width = pct+'%';
+  document.getElementById('reset-progress-text').textContent = resetSteps+'/7';
+  document.getElementById('h-streak').textContent = (resetSteps===7 ? 6 : 5) + ' days';
+  document.getElementById('reset-complete-msg').style.display = resetSteps===7 ? 'block' : 'none';
+}
+
+var quotes = [
+  '"Rest is not the absence of productivity — it is the source of it."',
+  '"You cannot pour from an empty cup. Refilling is not selfish — it\'s strategic."',
+  '"High performance is not about doing more. It\'s about recovering faster."',
+  '"The most productive thing you can do right now might be to stop."',
+  '"Your nervous system is not a machine. It requires oscillation — effort and rest."',
+  '"Burnout is not a badge of honor. Sustainable excellence is."'
+];
+var qIdx = 0;
+function cycleQuote() {
+  qIdx = (qIdx+1) % quotes.length;
+  document.getElementById('daily-quote').textContent = quotes[qIdx];
+}
+
+var journalPrompts = {
+  morning: [
+    {q:'"What am I most grateful for today, specifically — not generically?"', h:'Specificity activates neural reward circuits more than vague gratitude.'},
+    {q:'"What would it feel like to have an easy day today? What would I stop doing?"', h:'Identify the friction. Remove it before noon.'},
+    {q:'"What does my body need today that I\'ve been ignoring?"', h:'Somatic intelligence is often smarter than analytical mind.'}
+  ],
+  evening: [
+    {q:'"What went better than expected today, and why?"', h:'Train your brain to notice competence.'},
+    {q:'"What drained me the most today? Was it avoidable?"', h:'Pattern recognition leads to boundary-setting.'},
+    {q:'"What can I release from today so I sleep soundly?"', h:'Journaling before bed reduces rumination by 42%.'}
+  ],
+  overwhelm: [
+    {q:'"Right now, in this moment, what is the ONE thing that actually needs my attention?"', h:'Overwhelm is always a focus problem, not a capacity problem.'},
+    {q:'"What am I catastrophizing? What\'s actually true?"', h:'Distinguish thoughts from facts.'},
+    {q:'"What would \'good enough\' look like here?"', h:'Perfectionism is procrastination in disguise.'}
+  ],
+  decision: [
+    {q:'"If both options were equally safe, which would I actually choose?"', h:'Fear distorts preference. Remove it temporarily.'},
+    {q:'"What decision would the version of me 5 years from now make?"', h:'Temporal distance improves clarity.'},
+    {q:'"What am I afraid of admitting I already know?"', h:'Your gut often knows before your mind does.'}
+  ]
+};
+
+function setJournalMode(el, mode) {
+  el.closest('.card').querySelectorAll('.mode-chip').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  var lib = document.getElementById('prompt-library');
+  lib.innerHTML = '';
+  journalPrompts[mode].forEach(function(p) {
+    var div = document.createElement('div');
+    div.className = 'prompt-card';
+    div.innerHTML = '<div class="prompt-q">'+p.q+'</div>'+(p.h?'<div class="prompt-hint">'+p.h+'</div>':'');
+    lib.appendChild(div);
+  });
+}
+
+function buildWeekGrid() {
+  var grid = document.getElementById('week-energy-grid');
+  var days = ['M','T','W','T','F','S','S'];
+  var levels = [68,74,52,81,72,0,0];
+  var colors = ['#8FAF8C','#8FAF8C','#C4A35A','#8FAF8C','#8FAF8C','#EEE','#EEE'];
+  grid.innerHTML = '';
+  days.forEach(function(d,i) {
+    var col = document.createElement('div');
+    col.className = 'weekly-col';
+    col.innerHTML = '<div class="day-label">'+d+'</div><div class="day-block" style="background:'+colors[i]+'; color:'+(levels[i]>0?'white':'#BBB')+';">'+  (levels[i]>0?levels[i]:'—')+'</div>';
+    grid.appendChild(col);
+  });
+}
+buildWeekGrid();
+</script>
